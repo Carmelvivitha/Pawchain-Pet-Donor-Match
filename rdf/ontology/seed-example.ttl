@@ -1,0 +1,48 @@
+@prefix pc:  <https://pawchain.example/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix id:  <https://pawchain.example/id/> .
+
+id:ORG-C1 a pc:VeterinaryOrganization ;
+    pc:clinicId "ORG-C1" ;
+    pc:name "Metro Vet ER" ;
+    pc:city "Austin" .
+
+id:SITE-C1 a pc:Site ;
+    pc:siteId "SITE-C1" ;
+    pc:name "Metro Vet ER Storage" ;
+    pc:city "Austin" .
+
+id:ORG-C1 pc:operates id:SITE-C1 .
+
+id:PET-101 a pc:AnimalPatient ;
+    pc:petId "PET-101" ;
+    pc:species "Dog" ;
+    pc:bloodType "DEA 1.1+" ;
+    pc:available true .
+
+id:ORG-C1 pc:registers id:PET-101 .
+
+id:BU-1001 a pc:BiologicalProduct , pc:BloodUnit ;
+    pc:productId "BU-1001" ;
+    pc:kind "BloodUnit" ;
+    pc:status "available" ;
+    pc:species "Dog" ;
+    pc:bloodType "DEA 1.1+" ;
+    pc:volumeMl 450 ;
+    pc:attestationHash "0xabc123" ;
+    pc:locatedAt id:SITE-C1 .
+
+id:ev-002 a pc:ProvenanceEvent ;
+    pc:eventId "ev-002" ;
+    pc:status "available" ;
+    pc:timestamp "2026-08-01T14:22:00Z"^^xsd:dateTime .
+
+id:BU-1001 pc:hasEvent id:ev-002 .
+
+id:OG-44 a pc:BiologicalProduct , pc:Organ ;
+    pc:productId "OG-44" ;
+    pc:kind "Organ" ;
+    pc:organType "kidney" ;
+    pc:status "available" ;
+    pc:species "Dog" ;
+    pc:locatedAt id:SITE-C1 .

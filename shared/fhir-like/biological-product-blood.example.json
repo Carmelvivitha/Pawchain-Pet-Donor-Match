@@ -1,0 +1,19 @@
+{
+  "resourceType": "BiologicalProduct",
+  "id": "BU-1001",
+  "identifier": [
+    {
+      "system": "urn:pawchain:unit:",
+      "value": "BU-1001"
+    }
+  ],
+  "kind": "BloodUnit",
+  "species": "Dog",
+  "bloodType": "DEA 1.1+",
+  "status": "available",
+  "volumeMl": 450,
+  "location": {
+    "reference": "Site/SITE-C1"
+  },
+  "attestationHash": "0xabc123"
+}

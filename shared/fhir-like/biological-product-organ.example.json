@@ -1,0 +1,18 @@
+{
+  "resourceType": "BiologicalProduct",
+  "id": "OG-44",
+  "identifier": [
+    {
+      "system": "urn:pawchain:unit:",
+      "value": "OG-44"
+    }
+  ],
+  "kind": "Organ",
+  "organType": "kidney",
+  "species": "Dog",
+  "status": "available",
+  "location": {
+    "reference": "Site/SITE-C1"
+  },
+  "attestationHash": "0xdef456"
+}

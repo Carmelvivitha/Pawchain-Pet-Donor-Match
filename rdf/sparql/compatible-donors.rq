@@ -1,0 +1,16 @@
+PREFIX pc: <https://pawchain.example/ontology#>
+
+SELECT ?petId ?bloodType ?clinicName ?city WHERE {
+  ?animal a pc:AnimalPatient ;
+          pc:petId ?petId ;
+          pc:species ?species ;
+          pc:bloodType ?bloodType ;
+          pc:available true .
+  FILTER(?species = ?qSpecies && ?bloodType = ?qBloodType)
+  OPTIONAL {
+    ?org pc:registers ?animal ;
+         pc:name ?clinicName ;
+         pc:city ?city .
+    FILTER(?qCity = "" || ?city = ?qCity)
+  }
+}

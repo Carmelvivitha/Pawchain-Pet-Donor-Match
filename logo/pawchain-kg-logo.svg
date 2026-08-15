@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="PawChain Knowledge Graph">
+  <title>PawChain Animal Donation Knowledge Graph</title>
+  <rect width="240" height="240" rx="28" fill="#0f172a"/>
+  <!-- graph edges -->
+  <g stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.85">
+    <line x1="120" y1="72" x2="72" y2="128"/>
+    <line x1="120" y1="72" x2="168" y2="128"/>
+    <line x1="72" y1="128" x2="120" y2="176"/>
+    <line x1="168" y1="128" x2="120" y2="176"/>
+    <line x1="72" y1="128" x2="168" y2="128"/>
+  </g>
+  <!-- nodes -->
+  <circle cx="120" cy="72" r="14" fill="#f472b6"/>
+  <circle cx="72" cy="128" r="12" fill="#22d3ee"/>
+  <circle cx="168" cy="128" r="12" fill="#22d3ee"/>
+  <circle cx="120" cy="176" r="14" fill="#a78bfa"/>
+  <!-- paw pad hint -->
+  <ellipse cx="120" cy="128" rx="10" ry="8" fill="#f472b6" opacity="0.9"/>
+  <circle cx="102" cy="110" r="5" fill="#f9a8d4"/>
+  <circle cx="138" cy="110" r="5" fill="#f9a8d4"/>
+  <circle cx="96" cy="128" r="4.5" fill="#f9a8d4"/>
+  <circle cx="144" cy="128" r="4.5" fill="#f9a8d4"/>
+</svg>

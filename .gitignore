@@ -1,0 +1,36 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+*.pem
+credentials.json
+
+# Neo4j / local data
+neo4j/data/
+*.dump
+
+# RDF / local stores
+rdf/tracking/*.sqlite
+rdf/tracking/store.ttl
+rdf/tracking/store.ttl.bak
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

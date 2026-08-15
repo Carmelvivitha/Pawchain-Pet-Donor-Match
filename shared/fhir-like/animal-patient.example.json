@@ -1,0 +1,16 @@
+{
+  "resourceType": "AnimalPatient",
+  "id": "PET-101",
+  "identifier": [
+    {
+      "system": "urn:pawchain:pet:",
+      "value": "PET-101"
+    }
+  ],
+  "species": "Dog",
+  "bloodType": "DEA 1.1+",
+  "availableForDonation": true,
+  "managingOrganization": {
+    "reference": "VeterinaryOrganization/ORG-C1"
+  }
+}

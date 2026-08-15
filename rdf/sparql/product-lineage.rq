@@ -1,0 +1,18 @@
+PREFIX pc: <https://pawchain.example/ontology#>
+
+SELECT ?productId ?kind ?status ?donorPetId ?procedureId ?eventId ?eventStatus ?eventTime WHERE {
+  ?product a pc:BiologicalProduct ;
+           pc:productId ?productId ;
+           pc:kind ?kind ;
+           pc:status ?status .
+  FILTER(?productId = ?qid)
+  OPTIONAL {
+    ?proc pc:produces ?product ; pc:procedureId ?procedureId .
+    ?donor pc:donorIn ?proc ; pc:petId ?donorPetId .
+  }
+  OPTIONAL {
+    ?product pc:hasEvent ?e .
+    ?e pc:eventId ?eventId ; pc:status ?eventStatus ; pc:timestamp ?eventTime .
+  }
+}
+ORDER BY ?eventTime

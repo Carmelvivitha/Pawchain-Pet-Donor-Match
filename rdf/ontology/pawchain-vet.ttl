@@ -1,0 +1,87 @@
+@prefix pc:   <https://pawchain.example/ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# PawChain veterinary HL7/FHIR-inspired ontology (v0.1.0)
+
+pc: a owl:Ontology ;
+    rdfs:label "PawChain Veterinary Donation Ontology" ;
+    rdfs:comment "HL7 FHIR-inspired resources for animal blood and organ donation tracking." .
+
+# Classes
+pc:AnimalPatient a owl:Class ; rdfs:label "AnimalPatient" ;
+    rdfs:comment "Donor or recipient animal (FHIR Patient analog)." .
+
+pc:VeterinaryOrganization a owl:Class ; rdfs:label "VeterinaryOrganization" .
+
+pc:Site a owl:Class ; rdfs:label "Site" ;
+    rdfs:comment "Physical location (FHIR Location analog)." .
+
+pc:BiologicalProduct a owl:Class ; rdfs:label "BiologicalProduct" ;
+    rdfs:comment "Blood unit, organ, or tissue (FHIR BiologicallyDerivedProduct analog)." .
+
+pc:BloodUnit a owl:Class ; rdfs:subClassOf pc:BiologicalProduct .
+pc:Organ a owl:Class ; rdfs:subClassOf pc:BiologicalProduct .
+pc:Tissue a owl:Class ; rdfs:subClassOf pc:BiologicalProduct .
+
+pc:DonationProcedure a owl:Class ; rdfs:label "DonationProcedure" .
+pc:DonationRequest a owl:Class ; rdfs:label "DonationRequest" .
+pc:ProvenanceEvent a owl:Class ; rdfs:label "ProvenanceEvent" .
+pc:ConsentAssertion a owl:Class ; rdfs:label "ConsentAssertion" .
+pc:Specimen a owl:Class ; rdfs:label "Specimen" .
+pc:Practitioner a owl:Class ; rdfs:label "Practitioner" .
+
+# Object properties
+pc:registers a owl:ObjectProperty ;
+    rdfs:domain pc:VeterinaryOrganization ; rdfs:range pc:AnimalPatient .
+
+pc:operates a owl:ObjectProperty ;
+    rdfs:domain pc:VeterinaryOrganization ; rdfs:range pc:Site .
+
+pc:donorIn a owl:ObjectProperty ;
+    rdfs:domain pc:AnimalPatient ; rdfs:range pc:DonationProcedure .
+
+pc:produces a owl:ObjectProperty ;
+    rdfs:domain pc:DonationProcedure ; rdfs:range pc:BiologicalProduct .
+
+pc:locatedAt a owl:ObjectProperty ;
+    rdfs:domain pc:BiologicalProduct ; rdfs:range pc:Site .
+
+pc:hasEvent a owl:ObjectProperty ;
+    rdfs:domain pc:BiologicalProduct ; rdfs:range pc:ProvenanceEvent .
+
+pc:forPatient a owl:ObjectProperty ;
+    rdfs:domain pc:DonationRequest ; rdfs:range pc:AnimalPatient .
+
+pc:fulfills a owl:ObjectProperty ;
+    rdfs:domain pc:DonationProcedure ; rdfs:range pc:DonationRequest .
+
+pc:appliedTo a owl:ObjectProperty ;
+    rdfs:domain pc:BiologicalProduct ; rdfs:range pc:AnimalPatient .
+
+# Datatype properties
+pc:petId a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:clinicId a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:siteId a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:productId a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:procedureId a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:requestId a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:eventId a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+pc:species a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:breed a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:category a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:bloodType a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:organType a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:kind a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:status a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:name a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:city a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:available a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+pc:volumeMl a owl:DatatypeProperty ; rdfs:range xsd:integer .
+pc:timestamp a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+pc:urgency a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:attestationHash a owl:DatatypeProperty ; rdfs:range xsd:string .
+pc:chainTxHash a owl:DatatypeProperty ; rdfs:range xsd:string .

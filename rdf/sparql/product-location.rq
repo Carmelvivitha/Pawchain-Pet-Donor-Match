@@ -1,0 +1,18 @@
+PREFIX pc: <https://pawchain.example/ontology#>
+PREFIX id: <https://pawchain.example/id/>
+
+SELECT ?productId ?kind ?status ?siteName ?city ?eventTime WHERE {
+  BIND(IRI(CONCAT("https://pawchain.example/id/", ?qid)) AS ?product)
+  ?product a pc:BiologicalProduct ;
+           pc:productId ?productId ;
+           pc:kind ?kind ;
+           pc:status ?status ;
+           pc:locatedAt ?site .
+  ?site pc:name ?siteName ; pc:city ?city .
+  OPTIONAL {
+    ?product pc:hasEvent ?e .
+    ?e pc:timestamp ?eventTime ; pc:status ?eventStatus .
+  }
+}
+ORDER BY DESC(?eventTime)
+LIMIT 1
